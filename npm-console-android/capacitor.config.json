@@ -1,0 +1,21 @@
+{
+	"appId": "com.ahmedgraja.taskprogress",
+	"appName": "Task Progress",
+	"webDir": "www",
+	"server": {
+		"androidScheme": "https",
+		"cleartext": true
+	},
+	"plugins": {
+		"CapacitorHttp": {
+			"enabled": true
+		},
+		"LocalNotifications": {
+			"smallIcon": "ic_stat_pomodoro",
+			"iconColor": "#3FD6C5"
+		}
+	},
+	"android": {
+		"allowMixedContent": true
+	}
+}

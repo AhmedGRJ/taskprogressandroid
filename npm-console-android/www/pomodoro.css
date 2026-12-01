@@ -1,0 +1,63 @@
+/* Pomodoro: tab chip, floating widget, panel, task badge. Theme variables come from the dashboard. */
+.po-chip{ margin-left:auto; align-self:center; margin-bottom:6px; padding:5px 11px; background:transparent; color:var(--sub); border:1px solid var(--line); border-radius:999px; font:inherit; font-size:12.5px; cursor:pointer; white-space:nowrap; flex:none; }
+.po-chip ~ .sy-chip{ margin-left:6px; }
+.po-chip:hover{ color:var(--text); border-color:var(--sub); }
+.po-chip.on{ color:var(--signal); border-color:var(--signal); font-variant-numeric:tabular-nums; }
+.po-chip.on[data-phase="short"], .po-chip.on[data-phase="long"]{ color:var(--amber); border-color:var(--amber); }
+.po-chip.po-flash{ animation:poflash .6s ease-in-out 6; }
+@keyframes poflash{ 50%{ background:color-mix(in srgb, var(--signal) 30%, transparent); } }
+
+.po-ring-bg{ fill:none; stroke:var(--line); }
+.po-ring-fg{ fill:none; stroke:var(--signal); stroke-linecap:round; transition:stroke-dashoffset .4s linear; }
+[data-phase="short"] .po-ring-fg, [data-phase="long"] .po-ring-fg{ stroke:var(--amber); }
+
+.po-widget{ position:fixed; right:16px; bottom:76px; width:212px; z-index:8000; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.35); padding:8px 10px 10px; user-select:none; touch-action:none; font-size:12.5px; }
+.po-widget.paused .po-w-time{ opacity:.55; }
+.po-w-head{ display:flex; align-items:center; gap:6px; cursor:grab; color:var(--sub); font-size:11.5px; }
+.po-w-phase{ color:var(--text); font-weight:600; } .po-w-dots{ letter-spacing:1px; } .po-w-sp{ flex:1; }
+.po-w-head button, .po-w-ctl button{ background:var(--panel-2); color:var(--text); border:1px solid var(--line); border-radius:8px; cursor:pointer; font:inherit; }
+.po-w-head button{ padding:0 7px; line-height:18px; }
+.po-w-main{ position:relative; display:flex; justify-content:center; margin:6px 0 2px; }
+.po-w-ring{ display:block; line-height:0; }
+.po-w-time{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:.5px; }
+.po-w-task{ text-align:center; color:var(--sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:2px 0; }
+.po-w-cap{ text-align:center; color:var(--amber); font-size:11px; }
+.po-w-cap:empty{ display:none; }
+.po-w-ctl{ display:flex; gap:6px; justify-content:center; margin-top:6px; }
+.po-w-ctl button{ flex:1; padding:5px 0; min-height:30px; }
+.po-widget.collapsed{ width:auto; padding:5px 10px; border-radius:999px; cursor:grab; display:flex; align-items:center; gap:8px; }
+.po-widget.collapsed .po-w-head, .po-widget.collapsed .po-w-task, .po-widget.collapsed .po-w-cap, .po-widget.collapsed .po-w-ctl{ display:none; }
+.po-widget.collapsed .po-w-main{ margin:0; } .po-widget.collapsed .po-w-ring svg{ width:34px; height:34px; } .po-widget.collapsed .po-w-time{ font-size:10px; }
+
+.po-badge{ cursor:pointer; padding:1px 6px; border-radius:6px; background:var(--panel-2); border:1px solid var(--line); font-size:10.5px; color:var(--sub); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.po-badge:hover{ color:var(--text); border-color:var(--signal); }
+.po-badge.live{ background:var(--signal); border-color:var(--signal); color:#0B0E14; }
+
+.po-modal{ max-height:92vh; overflow:auto; }
+.po-head{ display:flex; align-items:center; justify-content:space-between; } .po-head h3{ margin:0; }
+.po-x{ background:none; border:none; color:var(--sub); font-size:20px; cursor:pointer; line-height:1; }
+.po-tabs{ display:flex; gap:6px; margin:10px 0 12px; flex-wrap:wrap; }
+.po-tabs button{ padding:6px 14px; background:transparent; color:var(--sub); border:1px solid var(--line); border-radius:999px; font:inherit; font-size:13px; cursor:pointer; }
+.po-tabs button.on{ color:var(--text); border-color:var(--signal); background:color-mix(in srgb, var(--signal) 14%, transparent); }
+.po-timer{ display:flex; gap:22px; align-items:center; flex-wrap:wrap; }
+.po-bigring{ position:relative; width:190px; height:190px; flex:none; }
+.po-bigtxt{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.po-big{ font-size:38px; font-weight:700; font-variant-numeric:tabular-nums; } .po-ph{ color:var(--sub); } .po-dots{ letter-spacing:3px; color:var(--signal); margin-top:4px; }
+.po-side{ flex:1 1 260px; min-width:0; }
+.po-lab, .po-modal label{ display:block; font-size:12.5px; color:var(--sub); margin-top:8px; }
+.po-modal select, .po-modal input[type=number], .po-modal input[type=text]{ display:block; width:100%; margin-top:4px; padding:7px 9px; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; font:inherit; font-size:13.5px; box-sizing:border-box; }
+.po-ctl{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.po-hint{ font-size:12px; color:var(--sub); line-height:1.45; margin-top:6px; } .po-today{ margin-top:10px; font-size:13px; }
+.po-card{ margin-top:16px; padding:12px; border:1px solid var(--line); border-radius:12px; } .po-card h4{ margin:0 0 4px; }
+.po-row{ display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; margin-top:8px; } .po-row label{ flex:1 1 90px; margin-top:0; }
+.po-kpis{ display:flex; gap:10px; flex-wrap:wrap; } .po-kpis div{ flex:1 1 100px; padding:10px; border:1px solid var(--line); border-radius:10px; display:flex; flex-direction:column; }
+.po-kpis b{ font-size:22px; } .po-kpis span{ color:var(--sub); font-size:12px; }
+.po-bars{ display:flex; gap:8px; align-items:flex-end; height:130px; margin:16px 0 8px; }
+.po-bar{ flex:1; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:3px; } .po-bar i{ display:block; width:100%; max-width:34px; min-height:2px; background:var(--signal-dim); border-radius:6px 6px 0 0; } .po-bar i.hit{ background:var(--signal); }
+.po-bv{ font-size:11px; } .po-bl{ font-size:11px; color:var(--sub); }
+.po-tbl{ width:100%; border-collapse:collapse; font-size:12.5px; } .po-tbl th{ text-align:left; color:var(--sub); font-weight:500; } .po-tbl td, .po-tbl th{ padding:5px 6px; border-bottom:1px solid var(--line); }
+.po-note{ cursor:pointer; color:var(--sub); }
+.po-set h4{ margin:16px 0 4px; } .po-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:4px 16px; }
+.po-cb{ display:flex !important; gap:8px; align-items:flex-start; color:var(--text) !important; margin-top:10px !important; } .po-inl{ display:flex; gap:8px; align-items:center; } .po-inl input{ flex:1; }
+@media (max-width:720px){ .po-widget{ right:10px; bottom:calc(76px + env(safe-area-inset-bottom)); } .po-chip{ position:sticky; right:34px; background:var(--bg); padding:5px 9px; } .po-bigring{ margin:0 auto; } }
+@media (prefers-reduced-motion:reduce){ .po-ring-fg{ transition:none; } .po-chip.po-flash{ animation:none; } }
