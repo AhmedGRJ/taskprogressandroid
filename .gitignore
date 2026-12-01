@@ -1,0 +1,12 @@
+﻿build/
+.gradle/
+.idea/
+*.apk
+*.aab
+node_modules/
+
+TaskProgress-win-x64/
+*.exe
+*.dll
+*.asar
+*.bak*

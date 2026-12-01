@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Pomodoro</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+  :root{ --bg:#11151F; --panel:#161B27; --line:#232937; --text:#E6E9F0; --sub:#7C8598; --signal:#3FD6C5; --amber:#F5B24D; }
+  *{ box-sizing:border-box; } html,body{ margin:0; height:100%; background:var(--bg); color:var(--text); font:13px "Segoe UI",system-ui,sans-serif; overflow:hidden; user-select:none; }
+  body{ -webkit-app-region:drag; padding:10px 12px; border:1px solid var(--line); display:flex; flex-direction:column; gap:6px; }
+  button{ -webkit-app-region:no-drag; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; cursor:pointer; font:inherit; }
+  .top{ display:flex; align-items:center; gap:6px; color:var(--sub); font-size:12px; } .top b{ color:var(--text); } .sp{ flex:1; }
+  .top button{ padding:0 8px; line-height:20px; }
+  .mid{ display:flex; align-items:center; gap:12px; }
+  .ring{ position:relative; width:64px; height:64px; flex:none; } .ring svg{ display:block; }
+  .bg{ fill:none; stroke:var(--line); } .fg{ fill:none; stroke:var(--signal); stroke-linecap:round; transition:stroke-dashoffset .4s linear; }
+  body[data-phase="short"] .fg, body[data-phase="long"] .fg{ stroke:var(--amber); }
+  .time{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; font-variant-numeric:tabular-nums; }
+  .txt{ min-width:0; flex:1; } .task{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .meta{ color:var(--sub); font-size:12px; margin-top:2px; }
+  .ctl{ display:flex; gap:6px; } .ctl button{ flex:1; min-height:28px; }
+  body.paused .time{ opacity:.55; }
+</style></head>
+<body data-phase="idle">
+  <div class="top"><b id="ph">Ready</b><span id="dots"></span><span class="sp"></span><button id="open" title="Open the app">&#10530;</button><button id="x" title="Close the mini timer">&times;</button></div>
+  <div class="mid"><div class="ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28" stroke-width="6"/><circle id="fg" class="fg" cx="32" cy="32" r="28" stroke-width="6" stroke-dasharray="175.9" stroke-dashoffset="175.9" transform="rotate(-90 32 32)"/></svg><div class="time" id="t">--:--</div></div>
+    <div class="txt"><div class="task" id="task">No task</div><div class="meta" id="meta"></div></div></div>
+  <div class="ctl"><button id="tg" title="Start / pause">&#9654;</button><button id="fin" title="Finish now">&#10003;</button><button id="stop" title="Stop">&#9209;</button><button id="more" title="Add 5 minutes">+5</button></div>
+<script>
+  var S = null, C = 2 * Math.PI * 28, el = function (i) { return document.getElementById(i); };
+  function left() { return !S ? 0 : S.running ? Math.max(0, S.endAt - Date.now()) : (S.remaining || 0); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function paint() {
+    if (!S) return; var l = left(), sec = Math.ceil(l / 1000);
+    el('t').textContent = S.phase === 'idle' ? '--:--' : pad(Math.floor(sec / 60)) + ':' + pad(sec % 60);
+    var f = S.total ? Math.min(1, Math.max(0, 1 - l / S.total)) : 0; el('fg').setAttribute('stroke-dashoffset', (C * (1 - f)).toFixed(1));
+  }
+  function render() {
+    if (!S) return; document.body.dataset.phase = S.phase; document.body.classList.toggle('paused', !S.running && S.phase !== 'idle' && !S.pending);
+    el('ph').textContent = '\uD83C\uDF45 ' + (S.pending ? 'Next: ' : '') + S.label;
+    var d = ''; for (var i = 0; i < S.every; i++) d += i < (S.cycle % S.every) ? '\u25CF' : '\u25CB'; el('dots').textContent = d;
+    el('task').textContent = S.title || (S.phase === 'idle' ? 'No task selected' : 'Free focus'); el('meta').textContent = 'Today ' + S.done + ' / ' + S.goal + ' \uD83C\uDF45';
+    el('tg').innerHTML = S.running ? '&#9208;' : '&#9654;'; paint();
+  }
+  window.pomoWidget.onState(function (s) { S = s; render(); });
+  setInterval(paint, 250);
+  el('tg').onclick = function () { window.pomoWidget.cmd('toggle'); }; el('fin').onclick = function () { window.pomoWidget.cmd('finish'); };
+  el('stop').onclick = function () { window.pomoWidget.cmd('stop'); }; el('more').onclick = function () { window.pomoWidget.cmd('more'); };
+  el('open').onclick = function () { window.pomoWidget.cmd('open'); }; el('x').onclick = function () { window.pomoWidget.close(); };
+</script></body></html>
